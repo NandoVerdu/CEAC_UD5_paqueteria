@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ca-ES-valencia">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operació Nadal · Registre i arxiu · RA4</title>
+<meta name="description" content="Activitats de registre de correspondència i arxiu de documents. Comunicació empresarial i atenció al client · RA4.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<style>
+:root{
+  --papel:#fffdf6; --raya:#cfe3f3; --margen:#f28b9a; --tinta:#3a2e39; --tinta-suave:#6b5d68;
+  --rojo:#e0475b; --verde:#3f9a6b; --verde-claro:#bfe8cf; --menta:#d4f2e4; --amarillo:#ffe66d;
+  --rosa:#ffc9d6; --azul:#9fd3f5; --kraft:#e9c99a; --kraft-osc:#c9a26b; --oro:#f2b84b;
+  --sombra:4px 5px 0 rgba(58,46,57,.18);
+  --menu-w:290px; --linea:32px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Patrick Hand",system-ui,sans-serif;font-size:20px;line-height:var(--linea);color:var(--tinta);background:#f6efe2;}
+a{color:#2f6fb0}
+h1,h2,h3{font-family:"Gochi Hand","Patrick Hand",cursive;font-weight:400;line-height:1.15;margin:0}
+
+/* ---------- MENÚ LATERAL ---------- */
+#menu{position:fixed;inset:0 auto 0 0;width:var(--menu-w);background:
+  radial-gradient(circle at 20% 10%,rgba(255,255,255,.25),transparent 40%),
+  repeating-linear-gradient(115deg,rgba(0,0,0,.025) 0 2px,transparent 2px 7px),var(--kraft);
+  border-right:3px dashed var(--kraft-osc);padding:22px 18px 18px;overflow-y:auto;z-index:20;display:flex;flex-direction:column;gap:14px}
+.marca-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tinta)}
+.marca-logo svg{flex:0 0 auto}
+.marca-logo b{font-family:"Gochi Hand",cursive;font-weight:400;font-size:27px;line-height:1}
+.marca-logo small{display:block;font-size:15px;color:#7a5b33;line-height:1.1;margin-top:3px}
+.cinta{height:16px;margin:2px -18px;background:repeating-linear-gradient(90deg,var(--rojo) 0 14px,#fff 14px 28px);opacity:.85;transform:rotate(-1.2deg)}
+nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:4px 0}
+nav a{display:block;text-decoration:none;color:var(--tinta);padding:4px 10px 4px 12px;border-radius:10px;position:relative;font-size:19px;line-height:1.3}
+nav a .ico{display:inline-block;width:26px}
+nav a::after{content:"";position:absolute;left:8px;right:8px;bottom:3px;height:11px;background:var(--amarillo);border-radius:6px;z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+nav a:hover::after,nav a.activo::after{transform:scaleX(1)}
+nav a.activo{font-weight:bold}
+nav a{isolation:isolate}
+nav .sub{margin:2px 0 6px 30px;border-left:2px dotted var(--kraft-osc);padding-left:6px}
+nav .sub a{font-size:16.5px;padding:1px 8px;line-height:1.25}
+nav .sub a::after{height:8px;bottom:2px}
+.progreso{background:#fff8ec;border:2px solid var(--tinta);border-radius:14px;padding:8px 12px;box-shadow:var(--sombra);font-size:16px;line-height:1.3}
+.barra{height:14px;border:2px solid var(--tinta);border-radius:10px;margin-top:6px;overflow:hidden;background:#fff}
+.barra i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--verde) 0 8px,#5bb886 8px 16px);transition:width .6s ease}
+.pie-menu{margin-top:auto;font-size:14.5px;line-height:1.3;color:#6d5232}
+#abrir-menu{display:none}
+
+/* ---------- LIBRETA ---------- */
+main{margin-left:var(--menu-w);min-height:100vh;padding:34px 34px 60px 40px;position:relative}
+.libreta{max-width:980px;margin:0 auto;background:
+  linear-gradient(90deg,transparent 78px,var(--margen) 78px,var(--margen) 80px,transparent 80px,transparent 84px,rgba(242,139,154,.55) 84px,rgba(242,139,154,.55) 85px,transparent 85px),
+  repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--linea) - 1px),var(--raya) calc(var(--linea) - 1px),var(--raya) var(--linea)),var(--papel);
+  background-position:0 0,0 14px,0 0;
+  border-radius:6px 18px 18px 6px;box-shadow:0 2px 0 #e7dcc8,0 4px 0 #efe6d4,0 6px 0 #e7dcc8,8px 12px 28px rgba(80,60,40,.18);
+  padding:46px 46px 60px 112px;position:relative;min-height:80vh}
+.libreta::before{content:"";position:absolute;left:26px;top:40px;bottom:40px;width:22px;
+  background:radial-gradient(circle at 11px 11px,#f6efe2 8px,rgba(0,0,0,.12) 9px,transparent 10px) 0 0/22px 96px repeat-y}
+.luces{position:absolute;left:0;right:0;top:-14px;height:46px;pointer-events:none}
+.seccion{display:none;animation:entra .5s ease both}
+.seccion.visible{display:block}
+@keyframes entra{from{opacity:0;transform:translateY(14px) rotate(-.3deg)}to{opacity:1;transform:none}}
+
+h1{font-size:50px;margin:2px 0 14px}
+h2{font-size:36px;margin:38px 0 12px}
+h3{font-size:27px;margin:20px 0 6px}
+p{margin:0 0 var(--linea)}
+.kicker{font-family:"Caveat",cursive;font-weight:700;font-size:26px;color:var(--rojo);transform:rotate(-2deg);display:inline-block}
+.fluor{background:linear-gradient(100deg,transparent 2%,var(--amarillo) 3%,var(--amarillo) 96%,transparent 97%) no-repeat 0 80%/0% 62%;transition:background-size 1s cubic-bezier(.6,.05,.3,1) .2s;padding:0 3px}
+.fluor.rosa{background-image:linear-gradient(100deg,transparent 2%,var(--rosa) 3%,var(--rosa) 96%,transparent 97%)}
+.fluor.verde{background-image:linear-gradient(100deg,transparent 2%,var(--verde-claro) 3%,var(--verde-claro) 96%,transparent 97%)}
+.fluor.on{background-size:100% 62%}
+.subrayado{position:relative;white-space:nowrap}
+.subrayado svg{position:absolute;left:-4px;right:-4px;bottom:-9px;width:calc(100% + 8px);height:14px;overflow:visible}
+.subrayado path{stroke:var(--rojo);stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 1.2s ease .3s}
+.subrayado.on path{stroke-dashoffset:0}
+
+/* ---------- ESCENA ISOMÉTRICA ---------- */
+.escena{position:relative;margin:6px -20px 20px -30px}
+.escena svg{width:100%;height:auto;max-height:440px;display:block;overflow:visible}
+.paquete{animation:cinta 14s linear infinite}
+@keyframes cinta{0%{transform:translate(0,0);opacity:0}5%{opacity:1}88%{opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.camion{animation:bache 0.9s ease-in-out infinite}
+@keyframes bache{50%{transform:translateY(-2.5px)}}
+.humo{animation:humo 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes humo{0%{opacity:.8;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(-30px,-20px) scale(1.6)}}
+.rodillo{animation:gira 1s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes gira{to{transform:rotate(360deg)}}
+.parpadeo{animation:parpa 4s infinite}
+@keyframes parpa{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.estrella{animation:brilla 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes brilla{to{transform:scale(1.25) rotate(18deg)}}
+.sobre-vuela{animation:vuela 6s ease-in-out infinite}
+@keyframes vuela{0%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(18px,-14px) rotate(6deg)}100%{transform:translate(0,0) rotate(-8deg)}}
+
+/* ---------- COMPONENTES ---------- */
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px;margin:10px 0 var(--linea)}
+.tarjeta{position:relative;background:#fff;border:2.5px solid var(--tinta);border-radius:16px 22px 14px 20px;padding:18px 20px 16px;box-shadow:var(--sombra);text-decoration:none;color:var(--tinta);transition:transform .25s}
+.tarjeta:hover{transform:translateY(-4px) rotate(-.6deg)}
+.tarjeta.menta{background:var(--menta)} .tarjeta.rosa{background:#ffe7ee} .tarjeta.azul{background:#e3f3fd}
+.tarjeta h3{margin-top:4px}
+.tarjeta .etq{font-size:16px;background:var(--tinta);color:#fff;border-radius:20px;padding:0 10px;display:inline-block}
+.washi{position:absolute;top:-13px;left:50%;width:96px;height:24px;transform:translateX(-50%) rotate(-3deg);background:repeating-linear-gradient(45deg,rgba(224,71,91,.75) 0 7px,rgba(255,255,255,.75) 7px 14px);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.washi.verde{background:repeating-linear-gradient(45deg,rgba(63,154,107,.75) 0 7px,rgba(255,255,255,.75) 7px 14px)}
+.washi.oro{background:repeating-linear-gradient(90deg,rgba(242,184,75,.85) 0 10px,rgba(255,240,200,.85) 10px 20px)}
+
+.paso{position:relative;background:#fff;border:2.5px solid var(--tinta);border-radius:20px 14px 22px 16px;padding:20px 24px 18px 86px;margin:0 0 36px;box-shadow:var(--sombra)}
+.paso:nth-of-type(even){transform:rotate(.25deg)} .paso:nth-of-type(odd){transform:rotate(-.25deg)}
+.num{position:absolute;left:14px;top:14px;width:58px;height:58px;display:grid;place-items:center;font-family:"Gochi Hand",cursive;font-size:34px;isolation:isolate}
+.num svg{position:absolute;inset:-6px;width:70px;height:70px;overflow:visible;z-index:-1}
+.paso,.seccion{scroll-margin-top:40px}
+.paso h3{margin:2px 0 10px;font-size:29px}
+.paso p{margin:0 0 12px;line-height:1.45}
+.paso ol,.paso ul{margin:0 0 12px;padding-left:24px;line-height:1.45}
+.paso li{margin:4px 0}
+.hecho{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:18px;cursor:pointer;user-select:none;width:max-content}
+.hecho input{appearance:none;width:26px;height:26px;border:2.5px solid var(--tinta);border-radius:6px 8px 5px 7px;background:#fff;cursor:pointer;display:grid;place-items:center;margin:0}
+.hecho input:checked{background:var(--verde-claro)}
+.hecho input:checked::after{content:"✔";color:var(--verde);font-size:22px;line-height:1;transform:rotate(-8deg)}
+.dia{position:absolute;right:16px;top:-14px;background:var(--oro);border:2px solid var(--tinta);border-radius:20px;padding:0 12px;font-size:16px;transform:rotate(3deg)}
+
+.formula{font-family:ui-monospace,"Cascadia Code",Menlo,monospace;font-size:16px;background:#fff7c2;border:2px dashed #d6b93c;border-radius:8px;padding:2px 8px;display:inline-block;line-height:1.5;word-break:break-all}
+pre.formula{display:block;margin:4px 0 12px;white-space:pre-wrap}
+kbd{font-family:inherit;font-size:16px;border:2px solid var(--tinta);border-bottom-width:4px;border-radius:6px;padding:0 6px;background:#fff}
+.ruta{background:var(--menta);border-radius:6px;padding:0 6px;font-size:18px}
+.ojo,.pista,.idea{position:relative;border-radius:14px;padding:12px 16px 12px 60px;margin:6px 0 14px;line-height:1.4;font-size:18.5px}
+.ojo{background:#ffe7ee} .pista{background:#e3f3fd} .idea{background:#fff4cc}
+.ojo::before,.pista::before,.idea::before{position:absolute;left:14px;top:8px;font-size:30px}
+.ojo::before{content:"⚠️"} .pista::before{content:"🔎"} .idea::before{content:"💡"}
+.marco{position:relative}
+.marco>svg.rough-marco{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);pointer-events:none;overflow:visible}
+
+table.tabla{border-collapse:separate;border-spacing:0;width:100%;margin:6px 0 16px;font-size:17.5px;line-height:1.35;background:#fff;border:2.5px solid var(--tinta);border-radius:12px;overflow:hidden}
+.tabla th{background:var(--verde);color:#fff;font-weight:400;font-family:"Gochi Hand",cursive;font-size:20px;text-align:left;padding:6px 10px}
+.tabla td{padding:6px 10px;border-top:1.5px dashed #cdbfcb;vertical-align:top}
+.tabla tr:nth-child(even) td{background:#fbf7ff}
+.tabla td:first-child{font-weight:bold;white-space:nowrap}
+.scroll-x{overflow-x:auto}
+
+.arbol-carpetas{font-family:ui-monospace,Menlo,monospace;font-size:16px;line-height:1.55;background:#fff;border:2px solid var(--tinta);border-radius:12px;padding:10px 16px;display:inline-block;box-shadow:var(--sombra);margin:4px 0 14px}
+.calendario{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:6px 0 var(--linea)}
+.cal-dia{background:#fff;border:2.5px solid var(--tinta);border-radius:12px;overflow:hidden;box-shadow:var(--sombra);font-size:16.5px;line-height:1.3}
+.cal-dia b{display:block;background:var(--rojo);color:#fff;text-align:center;font-family:"Gochi Hand",cursive;font-weight:400;font-size:21px;padding:2px}
+.cal-dia span{display:block;padding:8px 10px}
+.boton{display:inline-flex;align-items:center;gap:8px;background:var(--amarillo);color:var(--tinta);text-decoration:none;border:2.5px solid var(--tinta);border-radius:30px 26px 32px 24px;padding:4px 18px;box-shadow:3px 4px 0 var(--tinta);font-size:20px;transition:transform .15s,box-shadow .15s}
+.boton:hover{transform:translate(-1px,-2px);box-shadow:4px 6px 0 var(--tinta)}
+.boton:active{transform:translate(2px,3px);box-shadow:1px 1px 0 var(--tinta)}
+.obras{text-align:center;padding:10px 0 20px}
+.obras svg{width:min(420px,100%);height:auto}
+.sello{display:inline-block;border:3px solid var(--rojo);color:var(--rojo);font-family:"Gochi Hand",cursive;font-size:26px;padding:0 14px;border-radius:10px;transform:rotate(-6deg);opacity:.85;margin:6px 0 18px}
+.firma{font-family:"Caveat",cursive;font-size:28px;color:var(--tinta-suave);text-align:right;margin-top:30px}
+
+/* ---------- NIEVE ---------- */
+#nieve{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.copo{position:absolute;top:-20px;color:#fff;text-shadow:0 0 3px rgba(120,160,200,.9);animation:cae linear infinite}
+@keyframes cae{to{transform:translate(var(--viento),110vh) rotate(360deg)}}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:900px){
+  :root{--menu-w:0px}
+  #menu{transform:translateX(-105%);transition:transform .3s;width:290px;box-shadow:8px 0 20px rgba(0,0,0,.2)}
+  #menu.abierto{transform:none}
+  #abrir-menu{display:flex;position:fixed;top:12px;left:12px;z-index:25;align-items:center;gap:6px;background:var(--kraft);border:2.5px solid var(--tinta);border-radius:14px;padding:2px 14px;font:inherit;box-shadow:var(--sombra);cursor:pointer}
+  main{padding:66px 10px 40px}
+  .libreta{padding:34px 18px 40px 60px;background-size:auto}
+  .libreta{background:
+    linear-gradient(90deg,transparent 44px,var(--margen) 44px,var(--margen) 46px,transparent 46px),
+    repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--linea) - 1px),var(--raya) calc(var(--linea) - 1px),var(--raya) var(--linea)),var(--papel)}
+  .libreta::before{left:10px;width:22px}
+  h1{font-size:38px} h2{font-size:30px}
+  .paso{padding:76px 16px 16px 18px}
+  .calendario{grid-template-columns:1fr 1fr}
+  .escena{margin:0 -10px 14px -40px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  #nieve{display:none}
+  .fluor{background-size:100% 62%}
+  .subrayado path{stroke-dashoffset:0}
+}
+@media print{#menu,#nieve,#abrir-menu,.luces,.escena{display:none!important} main{margin:0;padding:0} .seccion{display:block!important} .libreta{box-shadow:none}}
+</style>
+</head>
+<body>
+
+<button id="abrir-menu" aria-controls="menu" aria-expanded="false">☰ Menú</button>
+
+<aside id="menu" aria-label="Menú de la web">
+  <a class="marca-logo" href="#inicio">
+    <svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true">
+      <polygon points="29,6 52,18 29,30 6,18" fill="#ffd6a5" stroke="#3a2e39" stroke-width="2.2" stroke-linejoin="round"/>
+      <polygon points="6,18 29,30 29,54 6,42" fill="#f4b183" stroke="#3a2e39" stroke-width="2.2" stroke-linejoin="round"/>
+      <polygon points="52,18 29,30 29,54 52,42" fill="#e99a6b" stroke="#3a2e39" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M17.5 12 L40.5 24 L40.5 47" stroke="#e0475b" stroke-width="4" fill="none"/>
+      <circle cx="13" cy="33" r="1.8" fill="#3a2e39"/><circle cx="21" cy="37" r="1.8" fill="#3a2e39"/>
+      <path d="M14 38 q3 3 6 1" stroke="#3a2e39" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <ellipse cx="11" cy="38" rx="2.4" ry="1.3" fill="#ff8fa3" opacity=".7"/><ellipse cx="24" cy="42" rx="2.4" ry="1.3" fill="#ff8fa3" opacity=".7"/>
+    </svg>
+    <span><b>Operació Nadal</b><small>Registre i arxiu · RA4</small></span>
+  </a>
+  <div class="cinta" aria-hidden="true"></div>
+  <nav>
+    <ul>
+      <li><a href="#inicio" data-ir="inicio"><span class="ico">🏠</span>Inici</a></li>
+      <li><a href="#act1" data-ir="act1"><span class="ico">📦</span>Activitat 1 · Registre i arxiu</a>
+        <div class="sub">
+          <a href="#act1-p1" data-ir="act1">1. La teua carpeta a Drive</a>
+          <a href="#act1-p2" data-ir="act1">2. Llig i decidix</a>
+          <a href="#act1-p3" data-ir="act1">3. Crea el full</a>
+          <a href="#act1-p4" data-ir="act1">4. Encapçalaments</a>
+          <a href="#act1-p5" data-ir="act1">5. Desplegables</a>
+          <a href="#act1-p6" data-ir="act1">6. Fórmules</a>
+          <a href="#act1-p7" data-ir="act1">7. Registra i segella</a>
+          <a href="#act1-p8" data-ir="act1">8. Format condicional</a>
+          <a href="#act1-p9" data-ir="act1">9. Arxiva</a>
+          <a href="#act1-p10" data-ir="act1">10. Resum i gràfic</a>
+        </div>
+      </li>
+      <li><a href="#act2" data-ir="act2"><span class="ico">💌</span>Activitat 2 · Felicitacions</a></li>
+      <li><a href="#formulas" data-ir="formulas"><span class="ico">🧮</span>Xuleta de Sheets</a></li>
+      <li><a href="#entrega" data-ir="entrega"><span class="ico">✅</span>Lliurament i avaluació</a></li>
+    </ul>
+  </nav>
+  <div class="progreso" aria-live="polite">
+    El teu progrés en l'activitat 1: <b id="prog-txt">0 / 10</b>
+    <div class="barra"><i id="prog-barra"></i></div>
+  </div>
+  <div class="pie-menu">Comunicació empresarial i atenció al client<br>UD5 Correspondència i paqueteria · UD6 Arxiu</div>
+</aside>
+
+<div id="nieve" aria-hidden="true"></div>
+
+<main>
+<div class="libreta">
+  <svg class="luces" viewBox="0 0 1000 46" preserveAspectRatio="none" aria-hidden="true" id="luces"></svg>
+
+  <!-- ================= INICI ================= -->
+  <section class="seccion" id="inicio" aria-labelledby="t-inicio">
+    <span class="kicker">Campanya de Nadal 2026 ✶</span>
+    <h1 id="t-inicio">Benvinguda a l'equip de <span class="fluor">Delicias del Mediterráneo</span></h1>
+
+    <div class="escena" aria-label="Il·lustració: cinta transportadora amb paquets somrients que arriben a un camió de repartiment">
+      <svg id="iso" viewBox="0 0 900 380" role="img"></svg>
+    </div>
+
+    <p>Delicias del Mediterráneo, S.L. és una botiga en línia de cistelles i productes nadalencs de Sant Feliu de Mar. Al desembre multiplica les comandes i ha contractat <span class="fluor rosa">personal de reforç</span>: <b>tu</b>.</p>
+    <p>El primer dia et trobes l'oficina així: una carpeta plena de cartes, factures, comandes, reclamacions i papers sense ordenar. Ningú ha anotat què ha entrat ni què ha eixit. La teua missió és posar ordre i deixar-ho tot preparat per a enviar les felicitacions i les cistelles als clients.</p>
+
+    <h2><span class="subrayado">Les teues dues missions<svg viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M2 9 C 40 2, 80 13, 120 6 S 180 4, 198 8"/></svg></span></h2>
+    <div class="tarjetas">
+      <a class="tarjeta menta" href="#act1">
+        <span class="washi"></span>
+        <span class="etq">1 setmana · 5 h</span>
+        <h3>📦 Activitat 1: registre i arxiu</h3>
+        Registra la correspondència en un llibre de registre fet per tu en Google Sheets i arxiva els documents a Drive amb criteri.
+      </a>
+      <a class="tarjeta rosa" href="#act2">
+        <span class="washi verde"></span>
+        <span class="etq">Prompte</span>
+        <h3>💌 Activitat 2: felicitacions</h3>
+        Dissenya una targeta de Nadal i envia-la personalitzada a tots els clients amb Autocrat. Prepara l'enviament de les cistelles.
+      </a>
+    </div>
+
+    <div class="marco idea" data-rough-marco>
+      <b>Resultat d'aprenentatge 4:</b> arxiva informació en suport paper i informàtic, i reconeix els criteris d'eficiència i estalvi en els tràmits administratius.
+    </div>
+  </section>
+
+  <!-- ================= ACTIVITAT 1 ================= -->
+  <section class="seccion" id="act1" aria-labelledby="t-act1">
+    <span class="kicker">Activitat 1 · UD5 + UD6</span>
+    <h1 id="t-act1">El <span class="fluor">calaix desastre</span></h1>
+    <p>Tens <b>20 documents</b> mesclats: correspondència que ha entrat, documents que ha enviat l'empresa, comunicacions internes, algun paper que sobra… i el llistat de clients. Construiràs el teu propi <span class="fluor verde">llibre de registre</span> en Google Sheets i ho arxivaràs tot a Drive.</p>
+    <div class="pista">Els documents de l'empresa estan en castellà, com passa en moltes empreses. Tu treballa i redacta en valencià.</div>
+
+    <h3>Pla de la setmana</h3>
+    <div class="calendario">
+      <div class="cal-dia"><b>Dia 1</b><span>Passos 1 i 2<br>Carpeta i lectura</span></div>
+      <div class="cal-dia"><b>Dia 2</b><span>Passos 3, 4 i 5<br>Full i desplegables</span></div>
+      <div class="cal-dia"><b>Dia 3</b><span>Passos 6 i 7<br>Fórmules i registre</span></div>
+      <div class="cal-dia"><b>Dia 4</b><span>Passos 8 i 9<br>Format i arxiu</span></div>
+      <div class="cal-dia"><b>Dia 5</b><span>Pas 10<br>Resum i lliurament</span></div>
+    </div>
+
+    <!-- PAS 1 -->
+    <article class="paso" id="act1-p1">
+      <span class="dia">Dia 1</span>
+      <div class="num" data-rough-num>1</div>
+      <h3>Prepara la teua carpeta a Google Drive</h3>
+      <p>Treballaràs en el teu Drive amb una còpia dels documents. Els originals no es toquen.</p>
+      <ol>
+        <li>En <b>La meua unitat</b>, crea una carpeta que es diga <span class="formula">RA4_Cognom_Nom</span>.</li>
+        <li>Dins, crea tres subcarpetes:
+          <div class="arbol-carpetas">📁 RA4_Cognom_Nom<br>&nbsp;&nbsp;├─ 📁 00_Calaix_desastre<br>&nbsp;&nbsp;├─ 📁 01_Registre<br>&nbsp;&nbsp;└─ 📁 02_Arxiu</div>
+        </li>
+        <li>Obri la carpeta que ha compartit el teu professor:<br>
+          <a class="boton" href="https://drive.google.com/drive/folders/1gi9uz2JiNF8AmVV7h3XfYoWF0bbKqdnO" target="_blank" rel="noopener">📂 Obrir el calaix desastre</a></li>
+        <li>Selecciona tots els fitxers amb <kbd>Ctrl</kbd>+<kbd>A</kbd> → clic dret → <span class="ruta">Hacer una copia</span> (<i>Fes una còpia</i>).</li>
+        <li>Les còpies apareixen en <b>La meua unitat</b> amb el nom «Copia de…». Selecciona-les i mou-les a <b>00_Calaix_desastre</b> (clic dret → <span class="ruta">Organizar › Mover</span>).</li>
+      </ol>
+      <div class="pista">Drive no deixa copiar una carpeta sencera: cal copiar els fitxers. Comprova que en tens <b>20</b>: 19 PDF i 1 full de càlcul.</div>
+      <div class="idea">Les rutes de menú d'esta web apareixen com en Google en castellà. Si el tens en valencià, els noms canvien una mica, però el lloc és el mateix.</div>
+      <label class="hecho"><input type="checkbox" data-paso="1"> Fet!</label>
+    </article>
+
+    <!-- PAS 2 -->
+    <article class="paso" id="act1-p2">
+      <span class="dia">Dia 1</span>
+      <div class="num" data-rough-num>2</div>
+      <h3>Llig cada document i decidix</h3>
+      <p>Obri els documents un a un. Abans de tocar el full de càlcul, contesta estes quatre preguntes per a cadascun (en paper o en un document d'esborrany):</p>
+      <ol>
+        <li><b>Entra, ix o és intern?</b> Fixa't en qui el firma i a qui va dirigit.</li>
+        <li><b>Cal registrar-lo?</b></li>
+        <li><b>A quin departament va?</b> Gerència, Administració, Comptabilitat, Compres, Comercial, Atenció al client, Magatzem o RH.</li>
+        <li><b>És urgent o té un termini?</b> Busca dates límit dins del text.</li>
+      </ol>
+      <div class="ojo">No tot el que arriba a una empresa es registra, i no tot s'obri. Hi ha almenys <b>cinc paranys</b> en el calaix. Els trobes?</div>
+      <div class="pista">El nom del fitxer no et diu què és. Un fitxer que es diu «oferta» pot no ser una oferta.</div>
+      <label class="hecho"><input type="checkbox" data-paso="2"> Fet!</label>
+    </article>
+
+    <!-- PAS 3 -->
+    <article class="paso" id="act1-p3">
+      <span class="dia">Dia 2</span>
+      <div class="num" data-rough-num>3</div>
+      <h3>Crea el full de càlcul i les pestanyes</h3>
+      <ol>
+        <li>Entra en <b>01_Registre</b> → <span class="ruta">Nuevo › Hojas de cálculo de Google</span>.</li>
+        <li>Posa-li de nom <span class="formula">Llibre_Registre_Cognom</span>.</li>
+        <li>Comprova l'idioma i la zona: <span class="ruta">Archivo › Configuración › Configuración regional: España</span>. Així les dates ixen com 25/11/2026 i les fórmules fan servir <b>punt i coma</b>.</li>
+        <li>Crea <b>4 pestanyes</b> amb el botó <b>+</b> de baix a l'esquerra i canvia'ls el nom (doble clic):
+          <table class="tabla"><tr><th>Pestanya</th><th>Per a què servix</th></tr>
+            <tr><td>Entrada</td><td>Llibre de registre d'entrada</td></tr>
+            <tr><td>Eixida</td><td>Llibre de registre d'eixida</td></tr>
+            <tr><td>Llistes</td><td>Les opcions dels desplegables</td></tr>
+            <tr><td>Resum</td><td>Recomptes i gràfic</td></tr></table></li>
+        <li>Dona un color a cada pestanya: clic dret → <span class="ruta">Cambiar color</span>.</li>
+      </ol>
+      <label class="hecho"><input type="checkbox" data-paso="3"> Fet!</label>
+    </article>
+
+    <!-- PAS 4 -->
+    <article class="paso" id="act1-p4">
+      <span class="dia">Dia 2</span>
+      <div class="num" data-rough-num>4</div>
+      <h3>Escriu els encapçalaments (els camps)</h3>
+      <p>En una base de dades, <span class="fluor">cada fila és un registre</span> (un document) i <span class="fluor">cada columna és un camp</span> (una dada d'eixe document). Escriu en la fila 1:</p>
+      <div class="scroll-x"><table class="tabla">
+        <tr><th>Col.</th><th>Pestanya Entrada</th><th>Pestanya Eixida</th></tr>
+        <tr><td>A</td><td>Núm. registre</td><td>Núm. registre</td></tr>
+        <tr><td>B</td><td>Data d'entrada</td><td>Data d'eixida</td></tr>
+        <tr><td>C</td><td>Data del document</td><td>Destinatari</td></tr>
+        <tr><td>D</td><td>Remitent</td><td>Adreça o correu electrònic</td></tr>
+        <tr><td>E</td><td>Departament destí</td><td>Departament que envia</td></tr>
+        <tr><td>F</td><td>Tipus de document</td><td>Tipus de document</td></tr>
+        <tr><td>G</td><td>Assumpte (extracte)</td><td>Assumpte (extracte)</td></tr>
+        <tr><td>H</td><td>Urgent</td><td>Mitjà d'enviament</td></tr>
+        <tr><td>I</td><td>Estat</td><td>Document (enllaç)</td></tr>
+        <tr><td>J</td><td>Dies en tràmit</td><td>Observacions</td></tr>
+        <tr><td>K</td><td>Document (enllaç)</td><td></td></tr>
+        <tr><td>L</td><td>Observacions</td><td></td></tr>
+      </table></div>
+      <ol>
+        <li>Posa la fila 1 en <b>negreta</b>, amb color de fons i text ajustat.</li>
+        <li>Immobilitza-la perquè no desaparega quan baixes: <span class="ruta">Ver › Inmovilizar › 1 fila</span>.</li>
+        <li>Selecciona les columnes de dates (B i C en Entrada, B en Eixida) → <span class="ruta">Formato › Número › Fecha</span>.</li>
+      </ol>
+      <label class="hecho"><input type="checkbox" data-paso="4"> Fet!</label>
+    </article>
+
+    <!-- PAS 5 -->
+    <article class="paso" id="act1-p5">
+      <span class="dia">Dia 2</span>
+      <div class="num" data-rough-num>5</div>
+      <h3>Llistes desplegables (validació de dades)</h3>
+      <p>Si cada persona escriu «Comptabilitat», «compt.» o «COMPTABILITAT», després no es pot filtrar ni comptar. Els desplegables obliguen a escriure sempre igual.</p>
+      <ol>
+        <li>En la pestanya <b>Llistes</b>, escriu una llista per columna (encapçalament en la fila 1):
+          <div class="scroll-x"><table class="tabla">
+            <tr><th>A · Tipus de document</th><th>B · Departament</th><th>C · Estat</th><th>D · Sí/No</th><th>E · Mitjà d'enviament</th></tr>
+            <tr><td style="font-weight:normal;white-space:normal">Factura, Comanda, Albarà, Pressupost, Reclamació, Carta, Notificació administrativa, Correu electrònic, Currículum, Comunicació interna</td>
+            <td style="white-space:normal">Gerència, Administració, Comptabilitat, Compres, Comercial, Atenció al client, Magatzem, RH</td>
+            <td style="white-space:normal">Pendent, En tràmit, Tancat</td><td>Sí, No</td>
+            <td style="white-space:normal">Correu ordinari, Certificat, Certificat amb justificant de recepció, Missatgeria, Correu electrònic, En mà</td></tr>
+          </table></div></li>
+        <li>En <b>Entrada</b>, selecciona <span class="formula">E2:E200</span> → <span class="ruta">Datos › Validación de datos › Añadir regla</span>.</li>
+        <li>Criteri: <b>Desplegable (de un intervalo)</b> → escriu <span class="formula">=Llistes!B2:B20</span>.</li>
+        <li>En <i>Opciones avanzadas</i>, marca <b>Rechazar la entrada</b>.</li>
+        <li>Repetix-ho amb el tipus de document (F), urgent (H) i estat (I). En <b>Eixida</b>, amb el departament, el tipus i el mitjà d'enviament.</li>
+        <li>Per a les dates (B i C): criteri <b>Es una fecha válida</b>.</li>
+      </ol>
+      <div class="idea">Prova d'escriure «compt» en la columna E. Si el full no et deixa, ho has fet bé.</div>
+      <label class="hecho"><input type="checkbox" data-paso="5"> Fet!</label>
+    </article>
+
+    <!-- PAS 6 -->
+    <article class="paso" id="act1-p6">
+      <span class="dia">Dia 3</span>
+      <div class="num" data-rough-num>6</div>
+      <h3>Fórmules que treballen per tu</h3>
+      <p><b>Número de registre automàtic</b> (cel·la A2 d'Entrada). Apareix només quan escrius la data:</p>
+      <pre class="formula">=SI(B2="";"";"ENT-"&amp;TEXTO(FILA()-1;"0000"))</pre>
+      <p>En Eixida, igual però amb <span class="formula">"EIX-"</span>. Arrossega la fórmula cap avall amb el quadradet del cantó de la cel·la.</p>
+      <p><b>Dies en tràmit</b> (cel·la J2). Compta els dies des que va entrar, llevat que ja estiga tancat:</p>
+      <pre class="formula">=SI(O(B2="";I2="Tancat");"";HOY()-B2)</pre>
+      <p><b>Enllaç al document</b> (columna K). A Drive: clic dret en el PDF → <span class="ruta">Compartir › Copiar enlace</span>. Després:</p>
+      <pre class="formula">=HIPERVINCULO("enganxa_ací_l'enllaç";"📄 Veure")</pre>
+      <div class="pista"><span class="formula">HOY()</span> canvia cada dia. Si demà obris el full, els dies en tràmit hauran pujat. Així es veu quins assumptes s'estan quedant encallats.</div>
+      <label class="hecho"><input type="checkbox" data-paso="6"> Fet!</label>
+    </article>
+
+    <!-- PAS 7 -->
+    <article class="paso" id="act1-p7">
+      <span class="dia">Dia 3</span>
+      <div class="num" data-rough-num>7</div>
+      <h3>Registra i posa el «segell» digital</h3>
+      <ol>
+        <li>Anota en <b>Entrada</b> i <b>Eixida</b> els documents que cal registrar, <b>per ordre de data</b>.</li>
+        <li>Com a data d'entrada, usa la del segell de recepció o del mata-segells. Si no n'hi ha cap, usa la data del document.</li>
+        <li>L'<b>assumpte</b> és un resum d'una línia, amb les teues paraules. Exemple: «Requeriment de documentació, termini de 10 dies hàbils».</li>
+        <li>Canvia el nom de cada PDF amb el seu número de registre. És el teu segell d'entrada digital:
+          <pre class="formula">ENT-0003_2026-11-27_EnvasesGarraf_Factura.pdf</pre>
+          Format: <b>Núm. registre _ AAAA-MM-DD _ Remitent _ Tipus</b>.</li>
+      </ol>
+      <div class="ojo">Per què la data va al revés (AAAA-MM-DD)? Perquè així l'ordinador ordena els fitxers tot sol, del més antic al més recent.</div>
+      <label class="hecho"><input type="checkbox" data-paso="7"> Fet!</label>
+    </article>
+
+    <!-- PAS 8 -->
+    <article class="paso" id="act1-p8">
+      <span class="dia">Dia 4</span>
+      <div class="num" data-rough-num>8</div>
+      <h3>Format condicional: que el full t'avise</h3>
+      <p>Selecciona <span class="formula">A2:L200</span> en Entrada → <span class="ruta">Formato › Formato condicional</span> → <b>La fórmula personalizada es</b>:</p>
+      <table class="tabla">
+        <tr><th>Regla</th><th>Fórmula</th><th>Estil</th></tr>
+        <tr><td>Urgent</td><td><span class="formula">=$H2="Sí"</span></td><td>Fons roig clar</td></tr>
+        <tr><td>Encallat</td><td><span class="formula">=Y($J2&lt;&gt;"";$J2&gt;5)</span></td><td>Fons taronja</td></tr>
+        <tr><td>Tancat</td><td><span class="formula">=$I2="Tancat"</span></td><td>Text gris ratllat</td></tr>
+      </table>
+      <div class="pista">El símbol <b>$</b> davant de la columna fa que s'acolorisca tota la fila, no només una cel·la.</div>
+      <label class="hecho"><input type="checkbox" data-paso="8"> Fet!</label>
+    </article>
+
+    <!-- PAS 9 -->
+    <article class="paso" id="act1-p9">
+      <span class="dia">Dia 4</span>
+      <div class="num" data-rough-num>9</div>
+      <h3>Arxiva amb criteri</h3>
+      <ol>
+        <li>Dissenya l'estructura de <b>02_Arxiu</b>. Per exemple, primer per departament i dins per tipus de document:
+          <div class="arbol-carpetas">📁 02_Arxiu<br>&nbsp;&nbsp;├─ 📁 Comptabilitat<br>&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├─ 📁 Factures_rebudes<br>&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└─ 📁 Factures_emeses<br>&nbsp;&nbsp;├─ 📁 Compres<br>&nbsp;&nbsp;├─ 📁 Gerencia_CONFIDENCIAL 🔒<br>&nbsp;&nbsp;└─ …</div></li>
+        <li>Mou cada document a la seua carpeta. Dins de cada carpeta, l'ordre és <b>cronològic</b> (te'l dona el nom del fitxer).</li>
+        <li>Decidix què fas amb el que no es registra: es destruïx o es guarda junt amb un altre document?</li>
+        <li>Escriu en un document de Google <span class="formula">Normes_d_arxiu</span> (mitja pàgina) quin <b>criteri de classificació</b> has fet servir (alfabètic, numèric, cronològic, per matèries…) i per què.</li>
+      </ol>
+      <div class="ojo">Hi ha un currículum amb dades personals i un sobre confidencial. Qui hauria de poder veure eixes carpetes?</div>
+      <label class="hecho"><input type="checkbox" data-paso="9"> Fet!</label>
+    </article>
+
+    <!-- PAS 10 -->
+    <article class="paso" id="act1-p10">
+      <span class="dia">Dia 5</span>
+      <div class="num" data-rough-num>10</div>
+      <h3>Resum i gràfic</h3>
+      <ol>
+        <li>En <b>Resum</b>, escriu en la columna A els departaments (pots copiar-los de Llistes).</li>
+        <li>En B2, compta quants documents ha rebut cada un i arrossega cap avall:
+          <pre class="formula">=CONTAR.SI(Entrada!E:E;A2)</pre></li>
+        <li>Davall, afig dues dades més: total d'urgents <span class="formula">=CONTAR.SI(Entrada!H:H;"Sí")</span> i total d'eixides <span class="formula">=CONTARA(Eixida!A2:A200)</span>.</li>
+        <li>Selecciona A1:B9 → <span class="ruta">Insertar › Gráfico</span> → gràfic de columnes. Posa-li títol.</li>
+      </ol>
+      <label class="hecho"><input type="checkbox" data-paso="10"> Fet!</label>
+    </article>
+
+    <p style="text-align:center"><a class="boton" href="#entrega">✅ Què he de lliurar?</a></p>
+  </section>
+
+  <!-- ================= ACTIVITAT 2 ================= -->
+  <section class="seccion" id="act2" aria-labelledby="t-act2">
+    <span class="kicker">Activitat 2 · UD5</span>
+    <h1 id="t-act2"><span class="fluor rosa">Felicitacions</span> i cistelles</h1>
+    <div class="obras">
+      <svg viewBox="0 0 420 230" aria-label="Cartell d'en construcció amb un regal somrient">
+        <g class="sobre-vuela"><rect x="300" y="28" width="62" height="42" rx="5" fill="#fff" stroke="#3a2e39" stroke-width="2.5"/><path d="M300 32 L331 54 L362 32" fill="none" stroke="#3a2e39" stroke-width="2.5"/><path d="M326 44 q5-8 10 0 q5 8-10 14 q-15-6-10-14 q5-8 10 0" fill="#ff8fa3" transform="translate(0,-4) scale(1)"/></g>
+        <rect x="70" y="70" width="190" height="104" rx="12" fill="#ffe66d" stroke="#3a2e39" stroke-width="3" transform="rotate(-4 165 122)"/>
+        <text x="165" y="112" text-anchor="middle" font-family="Gochi Hand, cursive" font-size="30" fill="#3a2e39" transform="rotate(-4 165 122)">En construcció</text>
+        <text x="165" y="148" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="20" fill="#3a2e39" transform="rotate(-4 165 122)">molt prompte!</text>
+        <rect x="100" y="172" width="10" height="50" fill="#c9a26b" stroke="#3a2e39" stroke-width="2.5"/><rect x="220" y="168" width="10" height="54" fill="#c9a26b" stroke="#3a2e39" stroke-width="2.5"/>
+        <g transform="translate(290 150)"><rect x="0" y="20" width="64" height="52" rx="6" fill="#bfe8cf" stroke="#3a2e39" stroke-width="2.5"/><rect x="-5" y="8" width="74" height="16" rx="4" fill="#9fd3f5" stroke="#3a2e39" stroke-width="2.5"/><rect x="27" y="8" width="10" height="64" fill="#e0475b"/><path d="M32 8 q-18-20-22-4 q8 6 22 4 q14 2 22-4 q-4-16-22 4" fill="#e0475b" stroke="#3a2e39" stroke-width="2"/><g class="parpadeo" style="transform-origin:32px 44px"><circle cx="18" cy="44" r="3" fill="#3a2e39"/><circle cx="46" cy="44" r="3" fill="#3a2e39"/></g><path d="M27 52 q5 5 10 0" stroke="#3a2e39" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="12" cy="52" rx="5" ry="3" fill="#ff8fa3" opacity=".7"/><ellipse cx="52" cy="52" rx="5" ry="3" fill="#ff8fa3" opacity=".7"/></g>
+      </svg>
+    </div>
+    <p>En esta activitat faràs servir el <b>llistat de clients</b> del calaix desastre i la <b>nota interior</b> de Gerència. Açò és el que vindrà:</p>
+    <div class="tarjetas">
+      <div class="tarjeta azul"><span class="washi oro"></span><h3>🧹 Netejar el llistat</h3>Llevar duplicats, completar dades i arreglar els codis postals abans de fer-lo servir.</div>
+      <div class="tarjeta rosa"><span class="washi"></span><h3>🎨 Dissenyar la targeta</h3>Una felicitació d'empresa amb etiquetes com {{Tratamiento}} i {{Nombre}}.</div>
+      <div class="tarjeta menta"><span class="washi verde"></span><h3>🤖 Autocrat</h3>Combinar la targeta amb el llistat i enviar-la per correu electrònic a cada client.</div>
+      <div class="tarjeta"><span class="washi oro"></span><h3>🚚 Cistelles</h3>Triar el servei de missatgeria més econòmic que arribe a temps i anotar les eixides.</div>
+    </div>
+    <span class="sello">Pendent de publicar</span>
+  </section>
+
+  <!-- ================= XULETA ================= -->
+  <section class="seccion" id="formulas" aria-labelledby="t-form">
+    <span class="kicker">Per a tindre a mà</span>
+    <h1 id="t-form">Xuleta de <span class="fluor verde">Google Sheets</span></h1>
+    <p>Amb la configuració d'Espanya, els arguments de les fórmules se separen amb <b>punt i coma ( ; )</b>.</p>
+    <div class="scroll-x"><table class="tabla">
+      <tr><th>Fórmula</th><th>Què fa</th><th>Exemple</th></tr>
+      <tr><td><span class="formula">HOY()</span></td><td>Data de hui. S'actualitza cada dia.</td><td><span class="formula">=HOY()-B2</span></td></tr>
+      <tr><td><span class="formula">SI()</span></td><td>Si es complix una condició, torna una cosa; si no, una altra.</td><td><span class="formula">=SI(H2="Sí";"⚠";"")</span></td></tr>
+      <tr><td><span class="formula">Y() / O()</span></td><td>Unix diverses condicions: s'han de complir totes (Y) o almenys una (O).</td><td><span class="formula">=Y(J2&gt;5;I2&lt;&gt;"Tancat")</span></td></tr>
+      <tr><td><span class="formula">TEXTO()</span></td><td>Dona format a un número: zeros davant, dates…</td><td><span class="formula">=TEXTO(7;"0000")</span> → 0007</td></tr>
+      <tr><td><span class="formula">FILA()</span></td><td>Número de la fila on estàs.</td><td><span class="formula">=FILA()-1</span></td></tr>
+      <tr><td><span class="formula">&amp;</span></td><td>Ajunta textos.</td><td><span class="formula">="ENT-"&amp;A2</span></td></tr>
+      <tr><td><span class="formula">HIPERVINCULO()</span></td><td>Enllaç amb un text que es pot clicar.</td><td><span class="formula">=HIPERVINCULO(url;"Veure")</span></td></tr>
+      <tr><td><span class="formula">CONTAR.SI()</span></td><td>Compta les cel·les que complixen un criteri.</td><td><span class="formula">=CONTAR.SI(E:E;"Compres")</span></td></tr>
+      <tr><td><span class="formula">CONTARA()</span></td><td>Compta les cel·les que no estan buides.</td><td><span class="formula">=CONTARA(A2:A200)</span></td></tr>
+    </table></div>
+    <div class="pista">Els noms de les funcions (SI, HOY, CONTAR.SI…) són els de la configuració regional d'Espanya. Si el teu Google està en valencià, comprova si el full te'ls mostra amb un altre nom quan comences a escriure.</div>
+    <h3>Dreceres útils</h3>
+    <p><kbd>Ctrl</kbd>+<kbd>K</kbd> inserir enllaç · <kbd>Ctrl</kbd>+<kbd>;</kbd> escriure la data de hui (fixa) · <kbd>Ctrl</kbd>+<kbd>Z</kbd> desfer · <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>L</kbd> activar filtres</p>
+    <div class="ojo"><b>Diferència important:</b> <kbd>Ctrl</kbd>+<kbd>;</kbd> escriu la data de hui i ja no canvia (usa-ho per a la data d'entrada). <span class="formula">=HOY()</span> canvia cada dia (usa-ho per a calcular dies).</div>
+  </section>
+
+  <!-- ================= LLIURAMENT ================= -->
+  <section class="seccion" id="entrega" aria-labelledby="t-ent">
+    <span class="kicker">Activitat 1 · Lliurament</span>
+    <h1 id="t-ent">Què he de <span class="fluor">lliurar</span>?</h1>
+    <ol>
+      <li>Comparteix la teua carpeta <b>RA4_Cognom_Nom</b> amb el teu professor (permís de <b>Comentarista</b>).</li>
+      <li>Enganxa l'enllaç de la carpeta en la tasca de l'aula virtual.</li>
+    </ol>
+    <h3>Llista de comprovació</h3>
+    <div class="scroll-x"><table class="tabla">
+      <tr><th>Revisa que…</th><th>On</th></tr>
+      <tr><td style="white-space:normal">El full té les 4 pestanyes amb els seus encapçalaments</td><td>01_Registre</td></tr>
+      <tr><td style="white-space:normal">Els desplegables rebutgen les dades que no estan en la llista</td><td>Entrada i Eixida</td></tr>
+      <tr><td style="white-space:normal">El núm. de registre i els dies en tràmit es calculen sols</td><td>Columnes A i J</td></tr>
+      <tr><td style="white-space:normal">Només estan registrats els documents que cal registrar</td><td>Entrada i Eixida</td></tr>
+      <tr><td style="white-space:normal">Els PDF tenen el nom canviat amb el seu núm. de registre</td><td>02_Arxiu</td></tr>
+      <tr><td style="white-space:normal">Cada document està en la seua carpeta, i la carpeta confidencial està identificada</td><td>02_Arxiu</td></tr>
+      <tr><td style="white-space:normal">El document Normes_d_arxiu explica el teu criteri</td><td>02_Arxiu</td></tr>
+      <tr><td style="white-space:normal">El resum té recomptes i un gràfic</td><td>Pestanya Resum</td></tr>
+    </table></div>
+    <h3>Com s'avalua</h3>
+    <div class="scroll-x"><table class="tabla">
+      <tr><th>Criteri</th><th>Pes</th><th>Què es valora</th></tr>
+      <tr><td>Registre</td><td>30 %</td><td style="font-weight:normal">Decidix bé què es registra, numera correctament, redacta extractes clars, assigna bé el departament i detecta el que és urgent.</td></tr>
+      <tr><td>Full de càlcul</td><td>30 %</td><td style="font-weight:normal">Estructura de camps, validació de dades, fórmules i format condicional que funcionen.</td></tr>
+      <tr><td>Arxiu</td><td>30 %</td><td style="font-weight:normal">Estructura de carpetes lògica, noms de fitxer normalitzats, criteri justificat i confidencialitat.</td></tr>
+      <tr><td>Resum</td><td>10 %</td><td style="font-weight:normal">Recomptes correctes i un gràfic clar.</td></tr>
+    </table></div>
+    <p class="firma">Bones festes i bon arxiu! ✶</p>
+  </section>
+
+</div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var tieneRough = typeof window.rough !== "undefined";
+  var reducido = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function el(tag, attrs, parent){
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  // Trazo "a mano" alternativo si rough.js no carga
+  function jit(v, r){ return v + (Math.random() - .5) * r; }
+  function sketchPath(pts, closed){
+    var d = "";
+    for (var pass = 0; pass < 2; pass++){
+      d += "M" + jit(pts[0][0],1.6) + " " + jit(pts[0][1],1.6);
+      var list = closed ? pts.concat([pts[0]]) : pts;
+      for (var i = 1; i < list.length; i++) d += " L" + jit(list[i][0],1.6) + " " + jit(list[i][1],1.6);
+    }
+    return d;
+  }
+
+  /* ---------- ESCENA ISOMÉTRICA ---------- */
+  function escena(){
+    var svg = document.getElementById("iso");
+    if (!svg) return;
+    svg.innerHTML = "";
+    var rc = tieneRough ? rough.svg(svg) : null;
+    var S = 26, OX = 150, OY = 120, C = 0.866;
+    function iso(x, y, z){ return [OX + (x - y) * C * S, OY + (x + y) * 0.5 * S - z * S]; }
+    var TINTA = "#3a2e39";
+
+    function cara(parent, pts, base, sombra){
+      el("polygon", {points: pts.map(function(p){return p.join(",");}).join(" "), fill: base}, parent);
+      if (rc){
+        parent.appendChild(rc.polygon(pts, {stroke: TINTA, strokeWidth: 1.7, roughness: 1.1, bowing: .8,
+          fill: sombra || "none", fillStyle: "hachure", hachureGap: 6, hachureAngle: 60, fillWeight: .7}));
+      } else {
+        el("path", {d: sketchPath(pts, true), fill: "none", stroke: TINTA, "stroke-width": 1.5, "stroke-linejoin": "round"}, parent);
+      }
+    }
+    function caja(parent, x, y, z, w, d, h, c){
+      // c: {top, left, right, sl, sr}
+      cara(parent, [iso(x,y,z+h), iso(x+w,y,z+h), iso(x+w,y+d,z+h), iso(x,y+d,z+h)], c.top);
+      cara(parent, [iso(x,y+d,z), iso(x+w,y+d,z), iso(x+w,y+d,z+h), iso(x,y+d,z+h)], c.left, c.sl);
+      cara(parent, [iso(x+w,y,z), iso(x+w,y+d,z), iso(x+w,y+d,z+h), iso(x+w,y,z+h)], c.right, c.sr);
+    }
+    function carita(parent, x, y, z, escala){
+      // dibuja en el plano de la cara +y (eje u = x, eje v = hacia abajo)
+      var o = iso(x, y, z);
+      var g = el("g", {transform: "matrix(" + C + ",0.5,0,1," + o[0] + "," + o[1] + ")"}, parent);
+      var s = escala || 1;
+      var ojos = el("g", {"class": "parpadeo", style: "transform-origin:" + (18*s) + "px " + (8*s) + "px"}, g);
+      el("ellipse", {cx: 11*s, cy: 8*s, rx: 2.2*s, ry: 2.8*s, fill: TINTA}, ojos);
+      el("ellipse", {cx: 25*s, cy: 8*s, rx: 2.2*s, ry: 2.8*s, fill: TINTA}, ojos);
+      el("circle", {cx: 11.8*s, cy: 7*s, r: .8*s, fill: "#fff"}, ojos);
+      el("circle", {cx: 25.8*s, cy: 7*s, r: .8*s, fill: "#fff"}, ojos);
+      el("path", {d: "M" + 15*s + " " + 12*s + " q" + 3*s + " " + 3.5*s + " " + 6*s + " 0", stroke: TINTA, "stroke-width": 1.6, fill: "none", "stroke-linecap": "round"}, g);
+      el("ellipse", {cx: 6*s, cy: 13*s, rx: 3*s, ry: 1.6*s, fill: "#ff8fa3", opacity: .75}, g);
+      el("ellipse", {cx: 30*s, cy: 13*s, rx: 3*s, ry: 1.6*s, fill: "#ff8fa3", opacity: .75}, g);
+    }
+    function lazo(parent, x, y, z, w, d){
+      // cinta en la tapa
+      var a = iso(x + w/2, y, z), b = iso(x + w/2, y + d, z);
+      el("line", {x1:a[0], y1:a[1], x2:b[0], y2:b[1], stroke: "#e0475b", "stroke-width": 4}, parent);
+      var a2 = iso(x, y + d/2, z), b2 = iso(x + w, y + d/2, z);
+      el("line", {x1:a2[0], y1:a2[1], x2:b2[0], y2:b2[1], stroke: "#e0475b", "stroke-width": 4}, parent);
+      var m = iso(x + w/2, y + d/2, z);
+      el("path", {d: "M" + m[0] + " " + m[1] + " q-12 -14 -14 -2 q6 5 14 2 q8 3 14 -2 q-2 -12 -14 2", fill: "#e0475b", stroke: TINTA, "stroke-width": 1.4}, parent);
+    }
+
+    // Suelo / sombra
+    var suelo = [iso(-1,-1.5,0), iso(22,-1.5,0), iso(22,5,0), iso(-1,5,0)];
+    el("polygon", {points: suelo.map(function(p){return p.join(",");}).join(" "), fill: "#eaf4fb", opacity: .7}, svg);
+
+    // Árbol de Navidad (fondo, izquierda)
+    var arbol = el("g", {}, svg);
+    var base = iso(-0.5, -1.2, 0);
+    [[0,60,46],[1,46,36],[2,32,28]].forEach(function(t){
+      var y0 = base[1] - t[0]*22, w = t[1];
+      var pts = [[base[0]-w/2, y0], [base[0]+w/2, y0], [base[0], y0 - t[2] - 10]];
+      if (rc) { el("polygon", {points: pts.map(function(p){return p.join(",");}).join(" "), fill: "#5bb886"}, arbol);
+        arbol.appendChild(rc.polygon(pts, {stroke: TINTA, strokeWidth: 1.6, fill: "#3f9a6b", fillStyle: "zigzag", hachureGap: 5, roughness: 1.2})); }
+      else { el("polygon", {points: pts.map(function(p){return p.join(",");}).join(" "), fill: "#5bb886", stroke: TINTA, "stroke-width": 1.6}, arbol); }
+    });
+    el("rect", {x: base[0]-6, y: base[1], width: 12, height: 14, fill: "#a0522d", stroke: TINTA, "stroke-width": 1.5}, arbol);
+    el("path", {d: "M" + base[0] + " " + (base[1]-94) + " l4 9 10 1 -8 6 3 10 -9 -6 -9 6 3 -10 -8 -6 10 -1z", fill: "#f2b84b", stroke: TINTA, "stroke-width": 1.4, "class": "estrella"}, arbol);
+    [["#e0475b",-14,-20],["#9fd3f5",10,-28],["#f2b84b",-6,-44],["#ffc9d6",8,-60],["#e0475b",-2,-72]].forEach(function(b){
+      el("circle", {cx: base[0]+b[1], cy: base[1]+b[2], r: 3.6, fill: b[0], stroke: TINTA, "stroke-width": 1}, arbol);
+    });
+
+    // Cinta transportadora: patas
+    [1, 6, 11].forEach(function(px){
+      caja(svg, px, 0.2, 0, .35, .35, 1.4, {top:"#c9b8c7", left:"#b4a2b2", right:"#9f8c9d"});
+      caja(svg, px, 2.2, 0, .35, .35, 1.4, {top:"#c9b8c7", left:"#b4a2b2", right:"#9f8c9d"});
+    });
+    // Cuerpo de la cinta
+    caja(svg, 0, 0, 1.4, 14, 2.8, .45, {top:"#5e5465", left:"#8c7f94", right:"#776a7f", sl:"#6b5f73"});
+    // Rodillos (líneas sobre la banda)
+    for (var r = 0.5; r < 14; r += 1){
+      var a = iso(r, 0.15, 1.86), b = iso(r, 2.65, 1.86);
+      el("line", {x1:a[0], y1:a[1], x2:b[0], y2:b[1], stroke: "#8d8296", "stroke-width": 2, "stroke-linecap": "round", "stroke-dasharray": "5 4", "class": "rodillo-l"}, svg);
+    }
+    // Rodillo frontal
+    var rf = iso(14, 1.4, 1.62);
+    var rod = el("g", {transform: "translate(" + rf[0] + "," + rf[1] + ")"}, svg);
+    var rodG = el("g", {"class": "rodillo"}, rod);
+    el("ellipse", {cx: 0, cy: 0, rx: 8, ry: 8, fill: "#c9b8c7", stroke: TINTA, "stroke-width": 1.6}, rodG);
+    el("line", {x1: -7, y1: 0, x2: 7, y2: 0, stroke: TINTA, "stroke-width": 1.4}, rodG);
+
+    // Camión de reparto (al final de la cinta)
+    var cam = el("g", {"class": "camion"}, svg);
+    var TX = 16.2, TY = -0.6;
+    // ruedas traseras/delanteras (detrás)
+    function rueda(x, y){
+      var p = iso(x, y, 0.45);
+      el("ellipse", {cx: p[0], cy: p[1], rx: 11, ry: 12, fill: "#3a2e39"}, cam);
+      el("ellipse", {cx: p[0]+1, cy: p[1], rx: 5, ry: 5.5, fill: "#d9d3dd"}, cam);
+    }
+    rueda(TX + 1, TY + 3.6); rueda(TX + 5.6, TY + 3.6);
+    caja(cam, TX, TY, 0.5, 5, 3.6, 3, {top:"#fff7ea", left:"#ffd6a5", right:"#f4b183", sl:"#f0a979"});
+    caja(cam, TX + 5, TY + 0.2, 0.5, 2.1, 3.2, 2.1, {top:"#cfe8f7", left:"#9fd3f5", right:"#7cc0ea", sl:"#73b7e0"});
+    // ventana cabina
+    var w1 = iso(TX + 5.6, TY + 3.4, 2.4), w2 = iso(TX + 6.8, TY + 3.4, 2.4), w3 = iso(TX + 6.8, TY + 3.4, 1.7), w4 = iso(TX + 5.6, TY + 3.4, 1.7);
+    el("polygon", {points: [w1,w2,w3,w4].map(function(p){return p.join(",");}).join(" "), fill: "#fff", stroke: TINTA, "stroke-width": 1.5, opacity: .9}, cam);
+    // rótulo lateral
+    var rt = iso(TX + 0.4, TY + 3.6, 2.9);
+    var rot = el("g", {transform: "matrix(" + C + ",0.5,0,1," + rt[0] + "," + rt[1] + ")"}, cam);
+    el("text", {x: 16, y: 16, "font-family": "Gochi Hand, cursive", "font-size": 18, fill: "#a2304a"}, rot).textContent = "Delicias";
+    el("text", {x: 16, y: 31, "font-family": "Patrick Hand, cursive", "font-size": 13, fill: TINTA}, rot).textContent = "repartiment nadalenc ✶";
+    carita(cam, TX + 3.1, TY + 3.6, 1.45, 1.05);
+    rueda(TX + 1, TY + 3.6 + 0.01); rueda(TX + 5.6, TY + 3.6 + 0.01);
+    // humo
+    var hp = iso(TX - 0.9, TY + 3.5, 0.6);
+    for (var hI = 0; hI < 3; hI++){
+      el("circle", {cx: hp[0] - 6, cy: hp[1], r: 7, fill: "#e8e2ec", stroke: TINTA, "stroke-width": 1.2, "class": "humo", style: "animation-delay:" + (hI*0.8) + "s"}, cam);
+    }
+
+    // Paquetes en la cinta (kawaii)
+    var colores = [
+      {top:"#ffe0ea", left:"#ffc9d6", right:"#f5a7ba", sl:"#ef9db1"},
+      {top:"#e3f6ec", left:"#bfe8cf", right:"#98d6b2", sl:"#8fcca8"},
+      {top:"#fff4cc", left:"#ffe66d", right:"#f2cf4a", sl:"#e6c13f"},
+      {top:"#e3f3fd", left:"#9fd3f5", right:"#7cc0ea", sl:"#73b7e0"}
+    ];
+    var recorrido = 12.2, dur = 14, n = 4;
+    var dx = recorrido * C * S, dy = recorrido * 0.5 * S;
+    for (var i = 0; i < n; i++){
+      var g = el("g", {"class": "paquete", style: "--dx:" + dx + "px;--dy:" + dy + "px;animation-delay:" + (-i * dur / n) + "s"}, svg);
+      var c = colores[i % colores.length];
+      var bw = 1.7, bd = 1.7, bh = 1.45, bx = 0.2, by = 0.55, bz = 1.86;
+      caja(g, bx, by, bz, bw, bd, bh, c);
+      lazo(g, bx, by, bz + bh, bw, bd);
+      carita(g, bx + 0.15, by + bd, bz + bh - 0.25, 1);
+      if (reducido){ g.setAttribute("transform", "translate(" + (dx * (i/n)) + "," + (dy * (i/n)) + ")"); }
+    }
+
+    // Sobre volando con corazón
+    var sv = el("g", {"class": "sobre-vuela", transform: "translate(470,40)"}, svg);
+    var sg = el("g", {transform: "translate(0,0)"}, sv);
+    el("rect", {x: 0, y: 0, width: 58, height: 38, rx: 4, fill: "#fff", stroke: TINTA, "stroke-width": 2}, sg);
+    el("path", {d: "M0 3 L29 22 L58 3", fill: "none", stroke: TINTA, "stroke-width": 2}, sg);
+    el("path", {d: "M29 30 q-10-7-5-12 q4-3 5 2 q1-5 5-2 q5 5-5 12z", fill: "#e0475b"}, sg);
+
+    // Cartel
+    var cartel = iso(2, -1.3, 4.6);
+    var ct = el("g", {transform: "translate(" + (cartel[0]+30) + "," + (cartel[1]-34) + ") rotate(-4)"}, svg);
+    if (rc){ ct.appendChild(rc.rectangle(0, 0, 170, 46, {fill: "#fff8ec", fillStyle: "solid", stroke: TINTA, strokeWidth: 1.8, roughness: 1.4})); }
+    else { el("rect", {x:0,y:0,width:170,height:46,rx:6,fill:"#fff8ec",stroke:TINTA,"stroke-width":1.8}, ct); }
+    el("text", {x: 85, y: 30, "text-anchor": "middle", "font-family": "Gochi Hand, cursive", "font-size": 22, fill: TINTA}, ct).textContent = "Entrada → Registre";
+    try { var bb = svg.getBBox(); if (!bb.width) throw 0; svg.setAttribute("viewBox", (bb.x - 10) + " " + (bb.y - 10) + " " + (bb.width + 20) + " " + (bb.height + 20)); } catch(e){}
+  }
+
+  /* ---------- LUCES DE NAVIDAD ---------- */
+  function luces(){
+    var svg = document.getElementById("luces");
+    if (!svg) return;
+    svg.innerHTML = "";
+    var cols = ["#e0475b", "#f2b84b", "#3f9a6b", "#9fd3f5", "#ff8fa3"];
+    var d = "M0 8";
+    for (var x = 0; x <= 1000; x += 50) d += " Q" + (x + 25) + " 30 " + (x + 50) + " 8";
+    el("path", {d: d, fill: "none", stroke: "#3a2e39", "stroke-width": 1.6}, svg);
+    for (var i = 0, x2 = 25; x2 < 1000; x2 += 50, i++){
+      var b = el("ellipse", {cx: x2, cy: 27, rx: 5, ry: 8, fill: cols[i % cols.length], stroke: "#3a2e39", "stroke-width": 1.2}, svg);
+      if (!reducido){
+        var an = el("animate", {attributeName: "opacity", values: "1;.35;1", dur: (1.2 + (i % 4) * .35) + "s", repeatCount: "indefinite", begin: (i * .17) + "s"}, b);
+      }
+    }
+  }
+
+  /* ---------- NIEVE ---------- */
+  function nieve(){
+    if (reducido) return;
+    var cont = document.getElementById("nieve");
+    var formas = ["❄", "✶", "•", "❅"];
+    for (var i = 0; i < 34; i++){
+      var s = document.createElement("span");
+      s.className = "copo";
+      s.textContent = formas[i % formas.length];
+      s.style.left = (Math.random() * 100) + "vw";
+      s.style.fontSize = (8 + Math.random() * 14) + "px";
+      s.style.opacity = (.45 + Math.random() * .5).toFixed(2);
+      s.style.setProperty("--viento", ((Math.random() - .5) * 120) + "px");
+      s.style.animationDuration = (9 + Math.random() * 12) + "s";
+      s.style.animationDelay = (-Math.random() * 20) + "s";
+      cont.appendChild(s);
+    }
+  }
+
+  /* ---------- DECORACIONES ROUGH ---------- */
+  function decorar(seccion){
+    seccion.querySelectorAll("[data-rough-num]").forEach(function(n){
+      if (n.querySelector("svg")) return;
+      var svg = el("svg", {viewBox: "0 0 70 70"});
+      n.prepend(svg);
+      if (tieneRough){
+        var rc = rough.svg(svg);
+        svg.appendChild(rc.circle(35, 35, 60, {stroke: "#e0475b", strokeWidth: 2.2, roughness: 1.6, fill: "#ffe66d", fillStyle: "hachure", hachureGap: 4.5, fillWeight: 1.1}));
+      } else {
+        el("circle", {cx: 35, cy: 35, r: 29, fill: "#ffe66d", stroke: "#e0475b", "stroke-width": 2.4}, svg);
+      }
+    });
+    seccion.querySelectorAll("[data-rough-marco]").forEach(function(m){
+      var old = m.querySelector("svg.rough-marco"); if (old) old.remove();
+      var w = m.offsetWidth + 12, h = m.offsetHeight + 12;
+      if (!w || !h) return;
+      var svg = el("svg", {"class": "rough-marco", viewBox: "0 0 " + w + " " + h});
+      m.appendChild(svg);
+      if (tieneRough){
+        svg.appendChild(rough.svg(svg).rectangle(3, 3, w - 6, h - 6, {stroke: "#3a2e39", strokeWidth: 1.8, roughness: 1.8}));
+      } else {
+        el("path", {d: sketchPath([[3,3],[w-3,3],[w-3,h-3],[3,h-3]], true), fill: "none", stroke: "#3a2e39", "stroke-width": 1.6}, svg);
+      }
+    });
+  }
+  function activarEfectos(seccion){
+    var io = "IntersectionObserver" in window ? new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("on"); io.unobserve(e.target); } });
+    }, {threshold: .6}) : null;
+    seccion.querySelectorAll(".fluor,.subrayado").forEach(function(f){
+      if (io) io.observe(f); else f.classList.add("on");
+    });
+  }
+
+  /* ---------- NAVEGACIÓN ---------- */
+  var secciones = Array.prototype.slice.call(document.querySelectorAll(".seccion"));
+  var links = Array.prototype.slice.call(document.querySelectorAll("nav a[data-ir]"));
+  var menu = document.getElementById("menu"), btn = document.getElementById("abrir-menu");
+
+  function mostrar(){
+    var hash = (location.hash || "#inicio").slice(1);
+    var destino = document.getElementById(hash);
+    var sec = destino ? (destino.classList.contains("seccion") ? destino : destino.closest(".seccion")) : null;
+    if (!sec) { sec = document.getElementById("inicio"); destino = sec; }
+    secciones.forEach(function(s){ s.classList.toggle("visible", s === sec); });
+    links.forEach(function(a){
+      var exacto = a.getAttribute("href") === "#" + hash;
+      var padre = !a.parentElement.classList.contains("sub") && a.dataset.ir === sec.id && (hash === sec.id || !document.querySelector('nav .sub a[href="#' + hash + '"]'));
+      a.classList.toggle("activo", exacto || padre);
+      if (exacto || padre) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    if (sec.id === "inicio" && !escenaHecha){ escenaHecha = true; escena(); }
+    decorar(sec); activarEfectos(sec);
+    if (destino === sec){ window.scrollTo(0, 0); setTimeout(function(){ window.scrollTo(0, 0); }, 30); }
+    else setTimeout(function(){ destino.scrollIntoView({behavior: reducido ? "auto" : "smooth", block: "start"}); }, 60);
+    menu.classList.remove("abierto"); btn.setAttribute("aria-expanded", "false");
+  }
+  window.addEventListener("hashchange", mostrar);
+  btn.addEventListener("click", function(){
+    var ab = menu.classList.toggle("abierto"); btn.setAttribute("aria-expanded", ab ? "true" : "false");
+  });
+
+  /* ---------- PROGRESO (se guarda en este navegador) ---------- */
+  var CLAVE = "ra4-act1-progreso";
+  function leer(){ try { return JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch(e){ return {}; } }
+  function guardar(o){ try { localStorage.setItem(CLAVE, JSON.stringify(o)); } catch(e){} }
+  var estado = leer();
+  var checks = Array.prototype.slice.call(document.querySelectorAll("input[data-paso]"));
+  function pintarProgreso(){
+    var hechos = checks.filter(function(c){ return c.checked; }).length;
+    document.getElementById("prog-txt").textContent = hechos + " / " + checks.length;
+    document.getElementById("prog-barra").style.width = (hechos / checks.length * 100) + "%";
+  }
+  checks.forEach(function(c){
+    c.checked = !!estado[c.dataset.paso];
+    c.addEventListener("change", function(){ estado[c.dataset.paso] = c.checked; guardar(estado); pintarProgreso(); });
+  });
+  pintarProgreso();
+
+  var rt;
+  window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(function(){
+    var v = document.querySelector(".seccion.visible"); if (v) decorar(v);
+  }, 250); });
+
+  var escenaHecha = false;
+  luces(); nieve(); mostrar();
+})();
+</script>
+</body>
+</html>
